@@ -48,6 +48,7 @@ esp01s-servo-finger-switch/
 │   ├── 手指开关接线图_含AMS1117.svg
 │   └── 手指开关接线图.svg
 ├── docs/
+│   ├── 使用说明.md                  # 软件上手与日常操作（App / 小爱 / 自动化 / 排查）
 │   └── 手指开关采购清单.xlsx
 ├── LICENSE                       # MIT
 └── README.md
@@ -98,9 +99,11 @@ esp01s-servo-finger-switch/
 
 ---
 
-## 五、App 配置
+## 五、软件使用（App / 小爱）
 
-按 `app-config/点灯App配置说明.md`：组件键名与固件一一对应，粘贴 `界面配置_配对版.json`，再配置触发器（`switch` / `angle` / `mode`）和动作指令。详细步骤、按钮模式选择、导入失败排查都在该文档里。
+上手与日常操作见 `docs/使用说明.md`：安装点灯 App → 添加设备拿密钥 → 首次配网 → 面板操作 → 米家小爱绑定 → 自动化 / 定时。
+
+需要逐项对照固件键名、配置触发器（`switch` / `angle` / `mode`）和动作指令时，见 `app-config/点灯App配置说明.md`；面板配置直接用 `app-config/界面配置_配对版.json`。
 
 ---
 
