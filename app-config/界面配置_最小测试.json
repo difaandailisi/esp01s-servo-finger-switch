@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "config": {
+    "headerColor": "transparent",
+    "headerStyle": "dark",
+    "background": { "img": "assets/img/headerbg.jpg", "isFull": "" }
+  },
+  "dashboard": [
+    {
+      "type": "tex",
+      "t0": "手指机器人",
+      "t1": "状态提示",
+      "bg": "",
+      "ico": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "tex-status",
+      "x": 0,
+      "y": 0,
+      "speech": [],
+      "lstyle": "",
+      "clr": "#FFF"
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-hand-pointer",
+      "mode": "",
+      "t0": "按压开关",
+      "t1": "",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-press",
+      "x": 0,
+      "y": 1
+    }
+  ],
+  "actions": [],
+  "triggers": [],
+  "rt": []
+}

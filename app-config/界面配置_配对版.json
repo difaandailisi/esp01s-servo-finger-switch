@@ -1,0 +1,159 @@
+{
+  "version": "2.0.0",
+  "config": {
+    "headerColor": "transparent",
+    "headerStyle": "dark",
+    "background": { "img": "assets/img/headerbg.jpg", "isFull": "" }
+  },
+  "dashboard": [
+    {
+      "type": "tex",
+      "t0": "手指机器人",
+      "t1": "状态提示",
+      "size": 1,
+      "bg": "",
+      "ico": "fal fa-font",
+      "cols": 1,
+      "rows": 1,
+      "key": "tex-status",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-redo",
+      "mode": "",
+      "t0": "复位 0°",
+      "t1": "回到空闲位",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-reset",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-angle-right",
+      "mode": "",
+      "t0": "90°",
+      "t1": "转到 90°",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-90",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-angle-double-right",
+      "mode": "",
+      "t0": "180°",
+      "t1": "转到 180°",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-180",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-hand-pointer",
+      "mode": "",
+      "t0": "按压开关",
+      "t1": "点动按压",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-press",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-undo",
+      "mode": "",
+      "t0": "反向按压",
+      "t1": "反装方向按压",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-reverse-press",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-arrow-right",
+      "mode": "",
+      "t0": "正转",
+      "t1": "保持在按压位",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-forward",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-arrow-left",
+      "mode": "",
+      "t0": "反转",
+      "t1": "保持在反向位",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-backward",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-stop",
+      "mode": "",
+      "t0": "停止归位",
+      "t1": "松开回空闲位",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-stop",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "type": "ran",
+      "t0": "滑块角度",
+      "clr": "#389BEE",
+      "min": 0,
+      "max": 180,
+      "key": "ran-angle",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-wifi",
+      "mode": "",
+      "t0": "重新配网",
+      "t1": "擦除凭证并重启",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-reconfig",
+      "x": 0,
+      "y": 5
+    }
+  ],
+  "actions": [
+    { "cmd": { "switch": "on" }, "text": "打开?name", "off": "关闭?name" }
+  ],
+  "triggers": [
+    { "source": "switch", "source_zh": "开关状态", "state": ["on", "off"], "state_zh": ["打开", "关闭"] },
+    { "source": "angle", "source_zh": "舵机角度", "range": [0, 180], "unit": "°" },
+    { "source": "mode", "source_zh": "动作状态", "state": ["idle", "pressing", "holding"], "state_zh": ["空闲", "按压中", "保持中"] }
+  ],
+  "rt": []
+}

@@ -1,0 +1,113 @@
+{
+  "version": "2.0.0",
+  "config": {
+    "headerColor": "transparent",
+    "headerStyle": "dark",
+    "background": { "img": "assets/img/headerbg.jpg", "isFull": "" }
+  },
+  "dashboard": [
+    {
+      "type": "tex",
+      "t0": "手指机器人",
+      "t1": "ESP-01S 舵机按压开关",
+      "bg": "",
+      "ico": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "tex-272",
+      "x": 0,
+      "y": 0,
+      "speech": "",
+      "lstyle": "",
+      "clr": "#FFF"
+    },
+    {
+      "type": "deb",
+      "mode": "独立设备·独立设备",
+      "debug": "查看收发原始消息",
+      "x": 0,
+      "y": 1
+    },
+    {
+      "type": "tex",
+      "t0": "舵机状态",
+      "t1": "当前角度 / 动作提示",
+      "ico": "fal fa-font",
+      "key": "tex-status",
+      "x": 0,
+      "y": 2
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-power-off",
+      "t0": "复位",
+      "t1": "回到空闲位 0°",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-reset",
+      "x": 0,
+      "y": 3
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-angle-right",
+      "t0": "90°",
+      "t1": "舵机转到 90°",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-90",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-hand-pointer",
+      "t0": "按压开关",
+      "t1": "按一下切换 开/关",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-press",
+      "x": 0,
+      "y": 4
+    },
+    {
+      "type": "btn",
+      "ico": "fal fa-stop",
+      "t0": "停止归位",
+      "t1": "松开回空闲位",
+      "bg": "",
+      "cols": 1,
+      "rows": 1,
+      "key": "btn-stop",
+      "x": 1,
+      "y": 4
+    }
+  ],
+  "actions": [
+    { "cmd": { "btn-press": "on" }, "text": "打开?name" },
+    { "cmd": { "btn-press": "on" }, "text": "关闭?name" }
+  ],
+  "triggers": [
+    {
+      "source": "switch",
+      "source_zh": "开关状态",
+      "state": ["on", "off"],
+      "state_zh": ["打开", "关闭"]
+    },
+    {
+      "source": "angle",
+      "source_zh": "舵机角度",
+      "range": [0, 180],
+      "unit": "°"
+    },
+    {
+      "source": "mode",
+      "source_zh": "动作状态",
+      "state": ["idle", "pressing", "holding"],
+      "state_zh": ["空闲", "按压中", "保持中"]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1040" viewBox="0 0 1200 1040">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 26px; font-weight: 700; fill: #1f2329; }
+      .sub   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #646a73; }
+      .bh    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .bt    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .bt2   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #646a73; }
+      .pin   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #1f2329; }
+      .note  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .warn  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 15px; font-weight: 700; fill: #f53f3d; }
+      .lbl   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 12px; fill: #646a73; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1040" fill="#f7f8fa"/>
+
+  <text x="60" y="48" class="title">手指开关 · 接线图（无 AMS1117：调试阶段 TTL 小板给模组 3.3V）</text>
+  <text x="60" y="78" class="sub">模组 3.3V 改从 TTL 小板 3V3 脚取；舵机 5V 从供电小板取；所有 GND 共地。此接法只用于插电脑调试，脱机运行必须另配 3.3V 稳压。</text>
+
+  <!-- ① USB 供电小板 -->
+  <rect x="50" y="110" width="280" height="140" rx="12" fill="#ffffff" stroke="#3370ff" stroke-width="2"/>
+  <rect x="50" y="110" width="280" height="38" rx="12" fill="#3370ff"/>
+  <rect x="50" y="133" width="280" height="15" fill="#3370ff"/>
+  <text x="66" y="135" class="bh">① USB 供电小板（纯 5V/GND）</text>
+  <text x="66" y="182" class="pin">5V / VBUS</text><text x="200" y="182" class="bt">→ 舵机红线（5V）</text>
+  <text x="66" y="216" class="pin">GND</text><text x="200" y="216" class="bt">→ 公共地</text>
+
+  <!-- ② USB TTL 小板 -->
+  <rect x="50" y="300" width="280" height="230" rx="12" fill="#ffffff" stroke="#722ed1" stroke-width="2"/>
+  <rect x="50" y="300" width="280" height="38" rx="12" fill="#722ed1"/>
+  <rect x="50" y="323" width="280" height="15" fill="#722ed1"/>
+  <text x="66" y="325" class="bh">② USB TTL 小板（CH340）</text>
+  <text x="66" y="372" class="pin">3V3</text><text x="200" y="372" class="bt">→ 模组 VCC（3.3V）</text>
+  <text x="66" y="404" class="pin">GND</text><text x="200" y="404" class="bt">→ 公共地</text>
+  <text x="66" y="436" class="pin">TXD</text><text x="200" y="436" class="bt2">→ 模组 RXD（交叉）</text>
+  <text x="66" y="468" class="pin">RXD</text><text x="200" y="468" class="bt2">→ 模组 TXD（交叉）</text>
+  <text x="66" y="506" class="bt2">5V 脚若有，可空着；舵机已由供电小板供 5V</text>
+
+  <!-- ③ ESP-01S -->
+  <rect x="470" y="110" width="290" height="380" rx="12" fill="#ffffff" stroke="#00b42a" stroke-width="2"/>
+  <rect x="470" y="110" width="290" height="38" rx="12" fill="#00b42a"/>
+  <rect x="470" y="133" width="290" height="15" fill="#00b42a"/>
+  <text x="486" y="135" class="bh">③ ESP-01S 模组（天线朝上）</text>
+  <text x="486" y="180" class="pin">VCC</text><text x="620" y="180" class="bt">← TTL 3V3（3.3V）</text>
+  <text x="486" y="212" class="pin">GND</text><text x="620" y="212" class="bt">→ 公共地</text>
+  <text x="486" y="244" class="pin">IO2</text><text x="620" y="244" class="bt">→ 舵机信号（橙/黄线）</text>
+  <text x="486" y="276" class="pin">RXD</text><text x="620" y="276" class="bt2">← TTL TXD</text>
+  <text x="486" y="308" class="pin">TXD</text><text x="620" y="308" class="bt2">→ TTL RXD</text>
+  <text x="486" y="340" class="pin">IO0</text><text x="620" y="340" class="bt2">烧录时接 GND，烧完断开</text>
+  <text x="486" y="372" class="pin">RST</text><text x="620" y="372" class="bt2">悬空</text>
+  <text x="486" y="404" class="pin">CH_PD / EN</text><text x="620" y="404" class="bt2">板载已上拉，悬空</text>
+  <text x="486" y="456" class="warn">VCC 严禁进 5V</text>
+
+  <!-- ④ SG90 舵机 -->
+  <rect x="890" y="110" width="260" height="170" rx="12" fill="#ffffff" stroke="#ff7d00" stroke-width="2"/>
+  <rect x="890" y="110" width="260" height="38" rx="12" fill="#ff7d00"/>
+  <rect x="890" y="133" width="260" height="15" fill="#ff7d00"/>
+  <text x="906" y="135" class="bh">④ SG90 9g 舵机</text>
+  <text x="906" y="182" class="pin">红线</text><text x="1030" y="182" class="bt">→ 供电小板 5V</text>
+  <text x="906" y="214" class="pin">棕 / 黑线</text><text x="1030" y="214" class="bt">→ 公共地</text>
+  <text x="906" y="246" class="pin">橙 / 黄线</text><text x="1030" y="246" class="bt">→ 模组 IO2</text>
+
+  <!-- 供电总线 -->
+  <line x1="330" y1="470" x2="1150" y2="470" stroke="#f53f3d" stroke-width="3"/>
+  <text x="1156" y="475" class="lbl">+5V 轨</text>
+  <line x1="330" y1="505" x2="760" y2="505" stroke="#00b42a" stroke-width="3"/>
+  <text x="600" y="500" class="lbl">3.3V（TTL 3V3，只给模组）</text>
+  <line x1="330" y1="530" x2="1150" y2="530" stroke="#1f2329" stroke-width="3"/>
+  <text x="1156" y="535" class="lbl">GND 轨</text>
+
+  <!-- ① 供电小板 → 5V 轨 / 地 -->
+  <line x1="330" y1="182" x2="370" y2="182" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="370" y1="182" x2="370" y2="470" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="330" y1="216" x2="400" y2="216" stroke="#1f2329" stroke-width="3"/>
+  <line x1="400" y1="216" x2="400" y2="530" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- ② TTL 3V3 → 模组 VCC；TTL GND → 地轨 -->
+  <line x1="330" y1="372" x2="450" y2="372" stroke="#00b42a" stroke-width="3"/>
+  <line x1="450" y1="372" x2="450" y2="505" stroke="#00b42a" stroke-width="3"/>
+  <line x1="450" y1="505" x2="470" y2="505" stroke="#00b42a" stroke-width="3"/>
+  <line x1="330" y1="404" x2="420" y2="404" stroke="#1f2329" stroke-width="3"/>
+  <line x1="420" y1="404" x2="420" y2="530" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 模组 VCC / GND 入轨 -->
+  <line x1="470" y1="180" x2="460" y2="180" stroke="#00b42a" stroke-width="3"/>
+  <line x1="460" y1="180" x2="460" y2="505" stroke="#00b42a" stroke-width="3"/>
+  <line x1="470" y1="212" x2="390" y2="212" stroke="#1f2329" stroke-width="3"/>
+  <line x1="390" y1="212" x2="390" y2="530" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- ④ 舵机 → 5V 轨 / 地 / 模组 -->
+  <line x1="1150" y1="470" x2="1110" y2="470" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1110" y1="470" x2="1110" y2="182" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1110" y1="182" x2="890" y2="182" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1060" y1="530" x2="1060" y2="214" stroke="#1f2329" stroke-width="3"/>
+  <line x1="1060" y1="214" x2="890" y2="214" stroke="#1f2329" stroke-width="3"/>
+  <line x1="470" y1="244" x2="890" y2="244" stroke="#ff7d00" stroke-width="3"/>
+  <text x="620" y="238" class="lbl">信号 IO2（橙/黄线）</text>
+
+  <!-- TTL 临时串口交叉线（紫色虚线） -->
+  <line x1="330" y1="436" x2="500" y2="436" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="500" y1="436" x2="500" y2="276" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="500" y1="276" x2="470" y2="276" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="330" y1="468" x2="525" y2="468" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="525" y1="468" x2="525" y2="308" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="525" y1="308" x2="470" y2="308" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+
+  <!-- 注意事项 -->
+  <rect x="50" y="590" width="1100" height="330" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <text x="74" y="626" class="note">1. 模组 VCC 必须 3.3V，没有 AMS 就只能借 TTL 小板的 3V3 脚；先看 TTL 板丝印，确认有 3V3 标注再接，不要把 5V 脚接到 VCC。</text>
+  <text x="74" y="662" class="note">2. 接线：TTL 3V3 → 模组 VCC；TTL TXD → 模组 RXD；TTL RXD → 模组 TXD；TTL GND → 模组 GND。</text>
+  <text x="74" y="698" class="note">3. 舵机：红线 → 供电小板 5V；棕/黑线 → 公共地；橙/黄线 → 模组 IO2。供电小板 GND、TTL GND、模组 GND、舵机地全部拧在一起共地。</text>
+  <text x="74" y="734" class="note">4. 进下载模式：先 IO0 接 GND，再上电；烧完断开 IO0→GND，重新上电启动正常固件。</text>
+  <text x="74" y="770" class="warn">5. TTL 板 3V3 稳压电流偏弱（WiFi 峰值电流大），这只是插电脑调试舵机/固件的临时接法；脱机运行必须另配 3.3V 稳压（AMS1117 小板、可调降压调到 3.3V，或带 3.3V 输出的供电板）。</text>
+  <text x="74" y="806" class="note">6. 上电前用万用表核对：模组 VCC 对 GND 应为 3.3V 左右；若测到 5V 或带载掉到 3V 以下，先不要让 WiFi 长时间工作，查稳压/接线。</text>
+  <text x="74" y="842" class="warn">红线警告：舵机红线、供电小板 5V 都不能插到模组 VCC 脚；模组进 5V 会直接烧芯片。</text>
+  <text x="74" y="884" class="bt2">若 TTL 板上没有 3V3 脚（只有 5V/GND/TXD/RXD），则本板不能给模组供电，必须先补一块 3.3V 稳压再接模组 VCC。</text>
+</svg>

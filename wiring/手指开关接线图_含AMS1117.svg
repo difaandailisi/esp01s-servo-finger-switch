@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1000" viewBox="0 0 1200 1000">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 27px; font-weight: 700; fill: #1f2329; }
+      .sub   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #646a73; }
+      .bh    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .bt    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .bt2   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #646a73; }
+      .pin   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #1f2329; }
+      .note  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .warn  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 15px; font-weight: 700; fill: #f53f3d; }
+      .lbl   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 12px; fill: #646a73; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1000" fill="#f7f8fa"/>
+
+  <text x="60" y="50" class="title">手指开关 · 接线图（USB 供电小板 + AMS1117-3.3 + ESP-01S + SG90）</text>
+  <text x="60" y="82" class="sub">供电小板只出 5V 和 GND；AMS1117 三脚 IN / OUT / GND，5V 直供舵机，3.3V 只给模组；所有 GND 拧在一起共地</text>
+
+  <!-- ============ ① USB 供电小板（纯 5V/GND） ============ -->
+  <rect x="60" y="120" width="300" height="150" rx="12" fill="#ffffff" stroke="#3370ff" stroke-width="2"/>
+  <rect x="60" y="120" width="300" height="40" rx="12" fill="#3370ff"/>
+  <rect x="60" y="145" width="300" height="15" fill="#3370ff"/>
+  <text x="76" y="147" class="bh">① USB 供电小板</text>
+  <text x="76" y="192" class="pin">5V / VBUS</text><text x="210" y="192" class="bt">→ +5V 供电轨</text>
+  <text x="76" y="225" class="pin">GND</text><text x="210" y="225" class="bt">→ 公共地</text>
+  <text x="76" y="252" class="bt2">只引出 5V、GND，无串口脚</text>
+
+  <!-- ============ ② AMS1117-3.3 稳压板（IN / OUT / GND 三脚） ============ -->
+  <rect x="60" y="320" width="300" height="180" rx="12" fill="#ffffff" stroke="#00b42a" stroke-width="2"/>
+  <rect x="60" y="320" width="300" height="40" rx="12" fill="#00b42a"/>
+  <rect x="60" y="345" width="300" height="15" fill="#00b42a"/>
+  <text x="76" y="347" class="bh">② AMS1117-3.3 稳压板</text>
+  <text x="76" y="390" class="pin">IN（输入 5V）</text><text x="220" y="390" class="bt">← +5V 供电轨</text>
+  <text x="76" y="420" class="pin">OUT（输出 3.3V）</text><text x="220" y="420" class="bt">→ 模组 VCC</text>
+  <text x="76" y="450" class="pin">GND</text><text x="220" y="450" class="bt">→ 公共地</text>
+  <text x="76" y="478" class="bt2">以板上丝印 IN / OUT / GND 为准，先核对再上电</text>
+
+  <!-- ============ ③ ESP-01S 模组 ============ -->
+  <rect x="740" y="120" width="300" height="290" rx="12" fill="#ffffff" stroke="#00b42a" stroke-width="2"/>
+  <rect x="740" y="120" width="300" height="40" rx="12" fill="#00b42a"/>
+  <rect x="740" y="145" width="300" height="15" fill="#00b42a"/>
+  <text x="756" y="147" class="bh">③ ESP-01S 模组</text>
+  <text x="756" y="190" class="pin">VCC</text><text x="900" y="190" class="bt">← AMS 输出 3.3V</text>
+  <text x="756" y="220" class="pin">GND</text><text x="900" y="220" class="bt">→ 公共地</text>
+  <text x="756" y="250" class="pin">IO2</text><text x="900" y="250" class="bt">→ 舵机信号（橙线）</text>
+  <text x="756" y="280" class="bt2">RXD / TXD：平时悬空</text>
+  <text x="756" y="306" class="bt2">烧录时临时接 TTL 小板交叉串口</text>
+  <text x="756" y="334" class="bt2">CH_PD / EN 板载已上拉，悬空即可</text>
+  <text x="756" y="362" class="bt2">IO0 / RST 悬空；烧录时 IO0 接 GND，烧完断开</text>
+  <text x="756" y="394" class="warn">VCC 严禁进 5V</text>
+
+  <!-- ============ ④ SG90 舵机 ============ -->
+  <rect x="740" y="460" width="300" height="180" rx="12" fill="#ffffff" stroke="#ff7d00" stroke-width="2"/>
+  <rect x="740" y="460" width="300" height="40" rx="12" fill="#ff7d00"/>
+  <rect x="740" y="485" width="300" height="15" fill="#ff7d00"/>
+  <text x="756" y="487" class="bh">④ SG90 9g 舵机</text>
+  <text x="756" y="530" class="pin">红线</text><text x="900" y="530" class="bt">→ +5V 供电轨</text>
+  <text x="756" y="560" class="pin">棕 / 黑线</text><text x="900" y="560" class="bt">→ 公共地 GND</text>
+  <text x="756" y="590" class="pin">橙 / 黄线</text><text x="900" y="590" class="bt">→ 模组 IO2</text>
+  <text x="756" y="620" class="bt2">金属齿版为 MG90S，线色定义相同</text>
+
+  <!-- ============ ⑤ 电解电容 ============ -->
+  <rect x="60" y="600" width="300" height="170" rx="12" fill="#ffffff" stroke="#722ed1" stroke-width="2"/>
+  <rect x="60" y="600" width="300" height="38" rx="12" fill="#722ed1"/>
+  <rect x="60" y="624" width="300" height="14" fill="#722ed1"/>
+  <text x="76" y="626" class="bh">⑤ 电解电容（手上 100µF）</text>
+  <line x1="130" y1="655" x2="130" y2="675" stroke="#1f2329" stroke-width="2"/>
+  <line x1="108" y1="675" x2="152" y2="675" stroke="#1f2329" stroke-width="3"/>
+  <line x1="108" y1="686" x2="152" y2="686" stroke="#1f2329" stroke-width="3"/>
+  <line x1="130" y1="686" x2="130" y2="706" stroke="#1f2329" stroke-width="2"/>
+  <text x="100" y="667" class="pin">＋</text>
+  <text x="100" y="702" class="pin">－</text>
+  <text x="170" y="670" class="bt">正极：长脚 / 无白条</text>
+  <text x="170" y="696" class="bt">负极：短脚 / −白条</text>
+  <text x="76" y="736" class="bt2">并联在 5V 轨与地之间，吸收舵机起步尖峰</text>
+
+  <!-- ============ 供电总线 ============ -->
+  <line x1="360" y1="300" x2="1040" y2="300" stroke="#f53f3d" stroke-width="3"/>
+  <text x="1048" y="305" class="lbl">+5V 轨</text>
+  <line x1="360" y1="360" x2="740" y2="360" stroke="#00b42a" stroke-width="3"/>
+  <text x="640" y="354" class="lbl">3.3V 轨（只给模组）</text>
+  <line x1="360" y1="410" x2="1040" y2="410" stroke="#1f2329" stroke-width="3"/>
+  <text x="1048" y="415" class="lbl">GND 轨</text>
+
+  <!-- ① 供电小板 → 总线 -->
+  <line x1="360" y1="192" x2="385" y2="192" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="385" y1="192" x2="385" y2="300" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="360" y1="225" x2="415" y2="225" stroke="#1f2329" stroke-width="3"/>
+  <line x1="415" y1="225" x2="415" y2="410" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- ② AMS 三脚 → 总线 / 模组 -->
+  <line x1="360" y1="390" x2="445" y2="390" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="445" y1="390" x2="445" y2="300" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="360" y1="420" x2="505" y2="420" stroke="#00b42a" stroke-width="3"/>
+  <line x1="505" y1="420" x2="505" y2="360" stroke="#00b42a" stroke-width="3"/>
+  <line x1="505" y1="360" x2="740" y2="360" stroke="#00b42a" stroke-width="3"/>
+  <line x1="360" y1="450" x2="475" y2="450" stroke="#1f2329" stroke-width="3"/>
+  <line x1="475" y1="450" x2="475" y2="410" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 模组 3.3V / GND 入轨 -->
+  <line x1="740" y1="190" x2="700" y2="190" stroke="#00b42a" stroke-width="3"/>
+  <line x1="700" y1="190" x2="700" y2="360" stroke="#00b42a" stroke-width="3"/>
+  <line x1="740" y1="220" x2="670" y2="220" stroke="#1f2329" stroke-width="3"/>
+  <line x1="670" y1="220" x2="670" y2="410" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- ④ 舵机 → 总线 / 模组 -->
+  <line x1="1040" y1="300" x2="1000" y2="300" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1000" y1="300" x2="1000" y2="530" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1000" y1="530" x2="740" y2="530" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="940" y1="410" x2="940" y2="560" stroke="#1f2329" stroke-width="3"/>
+  <line x1="940" y1="560" x2="740" y2="560" stroke="#1f2329" stroke-width="3"/>
+  <line x1="740" y1="250" x2="640" y2="250" stroke="#ff7d00" stroke-width="3"/>
+  <line x1="640" y1="250" x2="640" y2="590" stroke="#ff7d00" stroke-width="3"/>
+  <line x1="640" y1="590" x2="740" y2="590" stroke="#ff7d00" stroke-width="3"/>
+  <text x="650" y="244" class="lbl">信号 IO2</text>
+
+  <!-- ⑤ 电容跨接 5V / GND -->
+  <line x1="130" y1="655" x2="130" y2="300" stroke="#722ed1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="130" y1="706" x2="130" y2="410" stroke="#722ed1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- ============ 图例 ============ -->
+  <rect x="60" y="800" width="1100" height="56" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <line x1="90" y1="828" x2="140" y2="828" stroke="#f53f3d" stroke-width="4"/>
+  <text x="155" y="834" class="note">+5V（USB 供电小板出来，给舵机和 AMS 输入）</text>
+  <line x1="530" y1="828" x2="580" y2="828" stroke="#00b42a" stroke-width="4"/>
+  <text x="595" y="834" class="note">3.3V（AMS 输出，只给模组 VCC）</text>
+  <line x1="890" y1="828" x2="940" y2="828" stroke="#1f2329" stroke-width="4"/>
+  <text x="955" y="834" class="note">GND 全部共地</text>
+
+  <!-- ============ 注意事项 ============ -->
+  <rect x="60" y="875" width="1100" height="100" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <text x="84" y="908" class="note">1. AMS1117 三脚：IN 接 5V，OUT 出 3.3V 给模组 VCC，GND 接公共地；不要把 IN 和 OUT 接反。</text>
+  <text x="84" y="940" class="note">2. 供电小板只出 5V、GND，平时工作不接串口；要烧录或看日志时，再临时把 TTL 小板接上 RXD/TXD/GND（交叉）。</text>
+  <text x="84" y="972" class="warn">红线警告：舵机红线、USB 的 5V 都不能接到 ESP-01S 的 VCC 脚；模组进 5V 会直接烧芯片。</text>
+</svg>

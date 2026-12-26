@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 27px; font-weight: 700; fill: #1f2329; }
+      .sub   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #646a73; }
+      .bh    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 16px; font-weight: 700; fill: #ffffff; }
+      .bt    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .bt2   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #646a73; }
+      .pin   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #1f2329; }
+      .note  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .warn  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 15px; font-weight: 700; fill: #f53f3d; }
+      .lbl   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 12px; fill: #646a73; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="940" fill="#f7f8fa"/>
+
+  <text x="60" y="50" class="title">手指开关 · 接线图（按视频作者接法）</text>
+  <text x="60" y="82" class="sub">舵机红线 → VCC 轨、灰线 → GND 轨、橙线 → IO2；220µF 电容并联在正线与地线之间，不要串在线上</text>
+
+  <!-- ============ ① Micro USB 母座转 DIP-5P 模块 ============ -->
+  <rect x="60" y="120" width="270" height="190" rx="12" fill="#ffffff" stroke="#3370ff" stroke-width="2"/>
+  <rect x="60" y="120" width="270" height="40" rx="12" fill="#3370ff"/>
+  <rect x="60" y="145" width="270" height="15" fill="#3370ff"/>
+  <text x="76" y="147" class="bh">① Micro USB 模块（供电口）</text>
+  <text x="76" y="195" class="bt">VBUS ＝ +5V（正极）</text>
+  <text x="76" y="225" class="bt">GND ＝ 地线（0V）</text>
+  <text x="76" y="255" class="bt2">D+ / D- / IO：悬空不接</text>
+  <text x="76" y="285" class="bt2">充电器 / 充电宝插这个口</text>
+
+  <!-- ============ ② ESP-01S 模组 ============ -->
+  <rect x="720" y="110" width="310" height="250" rx="12" fill="#ffffff" stroke="#00b42a" stroke-width="2"/>
+  <rect x="720" y="110" width="310" height="40" rx="12" fill="#00b42a"/>
+  <rect x="720" y="135" width="310" height="15" fill="#00b42a"/>
+  <text x="736" y="137" class="bh">② ESP-01S 模组</text>
+  <text x="736" y="180" class="pin">VCC（脚 8）</text><text x="880" y="180" class="bt2">接 3.3V 供电</text>
+  <text x="736" y="210" class="pin">GND（脚 1）</text><text x="880" y="210" class="bt">← 公共地</text>
+  <text x="736" y="240" class="pin">IO2（脚 2）</text><text x="880" y="240" class="bt">→ 舵机信号</text>
+  <text x="736" y="270" class="pin">CH_PD（脚 7）</text><text x="880" y="270" class="bt">→ 接 VCC（使能）</text>
+  <text x="736" y="305" class="bt2">RXD / TXD / IO0 / RST：悬空</text>
+  <text x="736" y="335" class="warn">模组 VCC 禁止接 5V</text>
+
+  <!-- ============ ③ 9g 舵机 ============ -->
+  <rect x="720" y="430" width="310" height="170" rx="12" fill="#ffffff" stroke="#ff7d00" stroke-width="2"/>
+  <rect x="720" y="430" width="310" height="40" rx="12" fill="#ff7d00"/>
+  <rect x="720" y="455" width="310" height="15" fill="#ff7d00"/>
+  <text x="736" y="457" class="bh">③ 9g 舵机</text>
+  <text x="736" y="500" class="pin">红线</text><text x="880" y="500" class="bt">→ +5V 供电轨</text>
+  <text x="736" y="530" class="pin">灰 / 棕线</text><text x="880" y="530" class="bt">→ 公共地 GND</text>
+  <text x="736" y="560" class="pin">橙线</text><text x="880" y="560" class="bt">→ IO2（信号）</text>
+
+  <!-- ============ ④ 220µF 电解电容 ============ -->
+  <rect x="60" y="360" width="260" height="200" rx="12" fill="#ffffff" stroke="#722ed1" stroke-width="2"/>
+  <rect x="60" y="360" width="260" height="38" rx="12" fill="#722ed1"/>
+  <rect x="60" y="384" width="260" height="14" fill="#722ed1"/>
+  <text x="76" y="386" class="bh">④ 电解电容 220µF / 25V</text>
+  <!-- 电容符号 -->
+  <line x1="130" y1="415" x2="130" y2="435" stroke="#1f2329" stroke-width="2"/>
+  <line x1="108" y1="435" x2="152" y2="435" stroke="#1f2329" stroke-width="3"/>
+  <line x1="108" y1="446" x2="152" y2="446" stroke="#1f2329" stroke-width="3"/>
+  <line x1="130" y1="446" x2="130" y2="466" stroke="#1f2329" stroke-width="2"/>
+  <text x="100" y="427" class="pin">＋</text>
+  <text x="100" y="462" class="pin">－</text>
+  <text x="170" y="430" class="bt">正极：长脚 / 无白条</text>
+  <text x="170" y="456" class="bt">负极：短脚 / −白条</text>
+  <text x="76" y="500" class="bt2">两端分别搭正线、地线（并联）</text>
+  <text x="76" y="528" class="bt2">作用：吸收舵机起步电流尖峰，</text>
+  <text x="76" y="548" class="bt2">防模组掉压复位 / 掉线</text>
+
+  <!-- ============ 供电总线 ============ -->
+  <!-- +5V 总线（红） -->
+  <line x1="330" y1="375" x2="1030" y2="375" stroke="#f53f3d" stroke-width="3"/>
+  <text x="1038" y="380" class="lbl">+5V 供电轨</text>
+  <!-- GND 总线（黑） -->
+  <line x1="330" y1="430" x2="1030" y2="430" stroke="#1f2329" stroke-width="3"/>
+  <text x="1038" y="435" class="lbl">GND 总线</text>
+
+  <!-- USB 模块 → 总线 -->
+  <line x1="330" y1="195" x2="355" y2="195" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="355" y1="195" x2="355" y2="375" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="330" y1="225" x2="385" y2="225" stroke="#1f2329" stroke-width="3"/>
+  <line x1="385" y1="225" x2="385" y2="430" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 舵机 → 总线 -->
+  <line x1="875" y1="375" x2="875" y2="500" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="875" y1="500" x2="720" y2="500" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="820" y1="430" x2="820" y2="530" stroke="#1f2329" stroke-width="3"/>
+  <line x1="820" y1="530" x2="720" y2="530" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 模组 GND → 总线 -->
+  <line x1="760" y1="430" x2="760" y2="210" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 信号支线（橙）：模组 IO2 → 舵机橙线 -->
+  <line x1="720" y1="240" x2="600" y2="240" stroke="#ff7d00" stroke-width="3"/>
+  <line x1="600" y1="240" x2="600" y2="560" stroke="#ff7d00" stroke-width="3"/>
+  <line x1="600" y1="560" x2="720" y2="560" stroke="#ff7d00" stroke-width="3"/>
+  <text x="610" y="233" class="lbl">信号 IO2</text>
+
+  <!-- CH_PD → VCC（黄虚线，模组使能连接） -->
+  <line x1="720" y1="270" x2="690" y2="270" stroke="#f7ba1e" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="690" y1="270" x2="690" y2="180" stroke="#f7ba1e" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="690" y1="180" x2="720" y2="180" stroke="#f7ba1e" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="632" y="174" class="lbl">CH_PD 接 VCC</text>
+
+  <!-- 电容跨接：正极 → +5V 轨，负极 → GND 轨（紫色虚线） -->
+  <line x1="130" y1="415" x2="130" y2="375" stroke="#722ed1" stroke-width="2" stroke-dasharray="5 4"/>
+  <line x1="130" y1="466" x2="130" y2="430" stroke="#722ed1" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- ============ 图例 ============ -->
+  <rect x="60" y="600" width="1100" height="60" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <line x1="90" y1="630" x2="140" y2="630" stroke="#f53f3d" stroke-width="4"/>
+  <text x="155" y="636" class="note">+5V（USB 进来的正极）</text>
+  <line x1="380" y1="630" x2="430" y2="630" stroke="#1f2329" stroke-width="4"/>
+  <text x="445" y="636" class="note">GND 地线（全部接一起）</text>
+  <line x1="650" y1="630" x2="700" y2="630" stroke="#ff7d00" stroke-width="4"/>
+  <text x="715" y="636" class="note">信号（舵机橙线 → IO2）</text>
+  <line x1="930" y1="630" x2="980" y2="630" stroke="#722ed1" stroke-width="4" stroke-dasharray="5 4"/>
+  <text x="995" y="636" class="note">电容引线</text>
+
+  <!-- ============ 注意事项 ============ -->
+  <rect x="60" y="690" width="1100" height="220" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <text x="84" y="728" class="note">1. 舵机三线（作者屏显接法）：红线接 +5V 供电轨，灰 / 棕线接公共地，橙线接模组 IO2；所有 GND 拧在一起（共地）。</text>
+  <text x="84" y="762" class="note">2. 电容是并联：正极（长脚 / 无白条）搭 +5V 正线，负极（短脚 / −白条）搭 GND 地线；不能把电容串在供电线中间。</text>
+  <text x="84" y="796" class="note">3. 极性千万别接反：接反电解电容会鼓包、漏液甚至爆开；插电前先核对长脚、短脚和外壳白条。</text>
+  <text x="84" y="830" class="note">4. 本图按作者采购清单画法，未画独立 3.3V 稳压件；ESP-01S 的 VCC 只能进 3.3V——若你的 USB 模块只引出 5V，</text>
+  <text x="100" y="854" class="note">裸模组直连 5V 会烧芯片，需经带 3.3V 输出的转接板 / 稳压后再接 VCC。</text>
+  <text x="84" y="890" class="warn">红线警告：舵机红线、USB 的 5V 都不能接到 ESP-01S 的 VCC 脚；模组上 5V 会直接烧芯片。</text>
+</svg>

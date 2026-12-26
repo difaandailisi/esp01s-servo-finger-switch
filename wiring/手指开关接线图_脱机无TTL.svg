@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 24px; font-weight: 700; fill: #1f2329; }
+      .sub   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #646a73; }
+      .bh    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 16px; font-weight: 700; fill: #1f2329; }
+      .pin   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #1f2329; }
+      .bt    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #1f2329; }
+      .bt2   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #8f959e; }
+      .lbl   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; font-weight: 700; fill: #1f2329; }
+      .note  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .warn  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #f53f3d; }
+      .box   { fill: #f7f8fa; stroke: #1f2329; stroke-width: 1.5; rx: 10; }
+    </style>
+  </defs>
+
+  <text x="40" y="46" class="title">手指开关 · 脱机接线图（无 USB TTL，5V 供电 + 3.3V 稳压）</text>
+  <text x="40" y="74" class="sub">舵机直接吃 5V；模组 VCC 必须吃稳压后的 3.3V；所有 GND 共地；信号走模组 IO2。此为成品脱机运行接法，不需要 USB 串口板。</text>
+
+  <!-- ① 5V 供电小板 -->
+  <rect x="40" y="110" width="250" height="150" class="box"/>
+  <text x="60" y="140" class="bh">① 5V 供电小板</text>
+  <text x="60" y="180" class="pin">5V</text><text x="150" y="180" class="bt">→ 舵机红线 / 稳压 IN</text>
+  <text x="60" y="215" class="pin">GND</text><text x="150" y="215" class="bt">→ 公共地</text>
+
+  <!-- ② 3.3V 稳压 -->
+  <rect x="340" y="110" width="250" height="150" class="box"/>
+  <text x="360" y="140" class="bh">② 3.3V 稳压模块</text>
+  <text x="360" y="175" class="pin">IN</text><text x="450" y="175" class="bt">← 供电小板 5V</text>
+  <text x="360" y="205" class="pin">OUT 3.3V</text><text x="450" y="205" class="bt">→ 模组 VCC</text>
+  <text x="360" y="235" class="pin">GND</text><text x="450" y="235" class="bt">→ 公共地</text>
+
+  <!-- ③ ESP-01S 模组 -->
+  <rect x="640" y="110" width="250" height="200" class="box"/>
+  <text x="660" y="140" class="bh">③ ESP-01S 模组</text>
+  <text x="660" y="175" class="pin">VCC</text><text x="760" y="175" class="bt">← 稳压 OUT 3.3V</text>
+  <text x="660" y="205" class="pin">GND</text><text x="760" y="205" class="bt">→ 公共地</text>
+  <text x="660" y="235" class="pin">IO2</text><text x="760" y="235" class="bt">→ 舵机橙/黄线</text>
+  <text x="660" y="265" class="bt2">RXD / TXD / IO0 / RST 悬空（脱机不用串口）</text>
+
+  <!-- ④ SG90 舵机 -->
+  <rect x="940" y="110" width="220" height="150" class="box"/>
+  <text x="960" y="140" class="bh">④ SG90 舵机</text>
+  <text x="960" y="175" class="pin">红线</text><text x="1040" y="175" class="bt">→ 5V</text>
+  <text x="960" y="205" class="pin">棕/黑</text><text x="1040" y="205" class="bt">→ 公共地</text>
+  <text x="960" y="235" class="pin">橙/黄</text><text x="1040" y="235" class="bt">→ IO2</text>
+
+  <!-- 总线 -->
+  <line x1="60" y1="430" x2="1130" y2="430" stroke="#f53f3d" stroke-width="3"/>
+  <text x="1136" y="435" class="lbl">+5V</text>
+  <line x1="360" y1="470" x2="870" y2="470" stroke="#f5a623" stroke-width="3"/>
+  <text x="876" y="475" class="lbl">3.3V</text>
+  <line x1="60" y1="510" x2="1130" y2="510" stroke="#1f2329" stroke-width="3"/>
+  <text x="1136" y="515" class="lbl">GND</text>
+  <line x1="660" y1="550" x2="1040" y2="550" stroke="#00b42a" stroke-width="3" stroke-dasharray="8,6"/>
+  <text x="1046" y="555" class="lbl">信号</text>
+
+  <!-- ① 供电小板 5V → +5V 轨 -->
+  <line x1="290" y1="180" x2="315" y2="180" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="315" y1="180" x2="315" y2="430" stroke="#f53f3d" stroke-width="3"/>
+  <!-- ① 5V → 稳压 IN -->
+  <line x1="315" y1="430" x2="400" y2="430" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="400" y1="430" x2="400" y2="175" stroke="#f53f3d" stroke-width="3"/>
+
+  <!-- 稳压 OUT → 3.3V 轨 -->
+  <line x1="590" y1="205" x2="615" y2="205" stroke="#f5a623" stroke-width="3"/>
+  <line x1="615" y1="205" x2="615" y2="470" stroke="#f5a623" stroke-width="3"/>
+  <!-- 3.3V 轨 → 模组 VCC -->
+  <line x1="615" y1="470" x2="660" y2="470" stroke="#f5a623" stroke-width="3"/>
+  <line x1="660" y1="470" x2="660" y2="175" stroke="#f5a623" stroke-width="3"/>
+
+  <!-- 舵机红线 → +5V 轨 -->
+  <line x1="1160" y1="175" x2="1130" y2="175" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1130" y1="175" x2="1130" y2="430" stroke="#f53f3d" stroke-width="3"/>
+
+  <!-- 信号：模组 IO2 → 舵机橙/黄 -->
+  <line x1="890" y1="235" x2="915" y2="235" stroke="#00b42a" stroke-width="3" stroke-dasharray="8,6"/>
+  <line x1="915" y1="235" x2="915" y2="550" stroke="#00b42a" stroke-width="3" stroke-dasharray="8,6"/>
+  <line x1="915" y1="550" x2="1040" y2="550" stroke="#00b42a" stroke-width="3" stroke-dasharray="8,6"/>
+
+  <!-- 地：四块并到 GND 轨（示意竖线） -->
+  <line x1="290" y1="215" x2="315" y2="215" stroke="#1f2329" stroke-width="3"/>
+  <line x1="315" y1="215" x2="315" y2="510" stroke="#1f2329" stroke-width="3"/>
+  <line x1="590" y1="235" x2="615" y2="235" stroke="#1f2329" stroke-width="3"/>
+  <line x1="615" y1="235" x2="615" y2="510" stroke="#1f2329" stroke-width="3"/>
+  <line x1="890" y1="205" x2="915" y2="205" stroke="#1f2329" stroke-width="3"/>
+  <line x1="915" y1="205" x2="915" y2="510" stroke="#1f2329" stroke-width="3"/>
+  <line x1="1160" y1="205" x2="1130" y2="205" stroke="#1f2329" stroke-width="3"/>
+  <line x1="1130" y1="205" x2="1130" y2="510" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 说明 -->
+  <text x="64" y="616" class="note">1. 供电小板 5V 一路给舵机红线，一路给 3.3V 稳压模块的 IN；稳压 OUT 出 3.3V 接模组 VCC。</text>
+  <text x="64" y="652" class="note">2. 稳压模块选能出 500mA 以上峰值的 LDO（如 AMS1117-3.3）或可调降压调到 3.3V；模组 WiFi 峰值电流大，余量要留够。</text>
+  <text x="64" y="688" class="note">3. 舵机橙/黄线接模组 IO2；供电小板、稳压、模组、舵机的 GND 全部拧在一起共地。</text>
+  <text x="64" y="724" class="warn">4. 模组 VCC 只能进 3.3V，5V 不能直接压到 ESP-01S 的 VCC 引脚，否则会烧芯片；脱机不用串口，RXD/TXD/IO0/RST 悬空。</text>
+</svg>

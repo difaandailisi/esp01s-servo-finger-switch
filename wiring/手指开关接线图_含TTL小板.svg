@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="820" viewBox="0 0 1160 820">
+  <defs>
+    <style>
+      .title { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 25px; font-weight: 700; fill: #1f2329; }
+      .sub   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #646a73; }
+      .bh    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .bt    { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .bt2   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 13px; fill: #646a73; }
+      .pin   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #1f2329; }
+      .note  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; fill: #1f2329; }
+      .warn  { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 14px; font-weight: 700; fill: #f53f3d; }
+      .lbl   { font-family: "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; font-size: 12px; fill: #646a73; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1160" height="820" fill="#f7f8fa"/>
+
+  <text x="40" y="46" class="title">手指开关 · 接线图（5V 供电小板 + TTL 小板 + ESP-01S + 舵机）</text>
+  <text x="40" y="74" class="sub">供电小板给舵机 5V；TTL 小板给模组 3.3V 和串口；所有 GND 拧在一起共地。</text>
+
+  <!-- ① 5V 供电小板 -->
+  <rect x="40" y="110" width="240" height="130" rx="12" fill="#ffffff" stroke="#3370ff" stroke-width="2"/>
+  <rect x="40" y="110" width="240" height="36" rx="12" fill="#3370ff"/>
+  <rect x="40" y="131" width="240" height="15" fill="#3370ff"/>
+  <text x="56" y="133" class="bh">① 5V 供电小板</text>
+  <text x="56" y="178" class="pin">5V</text><text x="150" y="178" class="bt">→ 舵机红线</text>
+  <text x="56" y="212" class="pin">GND</text><text x="150" y="212" class="bt">→ 公共地</text>
+
+  <!-- ② TTL 小板 -->
+  <rect x="330" y="110" width="240" height="200" rx="12" fill="#ffffff" stroke="#722ed1" stroke-width="2"/>
+  <rect x="330" y="110" width="240" height="36" rx="12" fill="#722ed1"/>
+  <rect x="330" y="131" width="240" height="15" fill="#722ed1"/>
+  <text x="346" y="133" class="bh">② USB TTL 小板</text>
+  <text x="346" y="178" class="pin">3V3</text><text x="440" y="178" class="bt">→ 模组 VCC</text>
+  <text x="346" y="210" class="pin">GND</text><text x="440" y="210" class="bt">→ 公共地</text>
+  <text x="346" y="242" class="pin">TXD</text><text x="440" y="242" class="bt2">→ 模组 RXD</text>
+  <text x="346" y="274" class="pin">RXD</text><text x="440" y="274" class="bt2">→ 模组 TXD</text>
+
+  <!-- ③ ESP-01S -->
+  <rect x="620" y="110" width="250" height="300" rx="12" fill="#ffffff" stroke="#00b42a" stroke-width="2"/>
+  <rect x="620" y="110" width="250" height="36" rx="12" fill="#00b42a"/>
+  <rect x="620" y="131" width="250" height="15" fill="#00b42a"/>
+  <text x="636" y="133" class="bh">③ ESP-01S 模组</text>
+  <text x="636" y="176" class="pin">VCC</text><text x="760" y="176" class="bt">← TTL 3V3</text>
+  <text x="636" y="208" class="pin">GND</text><text x="760" y="208" class="bt">→ 公共地</text>
+  <text x="636" y="240" class="pin">IO2</text><text x="760" y="240" class="bt">→ 舵机橙/黄线</text>
+  <text x="636" y="272" class="pin">RXD</text><text x="760" y="272" class="bt2">← TTL TXD</text>
+  <text x="636" y="304" class="pin">TXD</text><text x="760" y="304" class="bt2">→ TTL RXD</text>
+  <text x="636" y="336" class="pin">IO0</text><text x="760" y="336" class="bt2">烧录接 GND，烧完断开</text>
+  <text x="636" y="368" class="pin">RST / EN</text><text x="760" y="368" class="bt2">悬空</text>
+
+  <!-- ④ 舵机 -->
+  <rect x="930" y="110" width="190" height="170" rx="12" fill="#ffffff" stroke="#ff7d00" stroke-width="2"/>
+  <rect x="930" y="110" width="190" height="36" rx="12" fill="#ff7d00"/>
+  <rect x="930" y="131" width="190" height="15" fill="#ff7d00"/>
+  <text x="946" y="133" class="bh">④ SG90 舵机</text>
+  <text x="946" y="178" class="pin">红线</text><text x="1040" y="178" class="bt">→ 5V</text>
+  <text x="946" y="210" class="pin">棕/黑</text><text x="1040" y="210" class="bt">→ 地</text>
+  <text x="946" y="242" class="pin">橙/黄</text><text x="1040" y="242" class="bt">→ IO2</text>
+
+  <!-- 总线 -->
+  <line x1="280" y1="450" x2="1120" y2="450" stroke="#f53f3d" stroke-width="3"/>
+  <text x="1126" y="455" class="lbl">+5V</text>
+  <line x1="280" y1="485" x2="870" y2="485" stroke="#00b42a" stroke-width="3"/>
+  <text x="700" y="480" class="lbl">3.3V（TTL 3V3）</text>
+  <line x1="280" y1="520" x2="1120" y2="520" stroke="#1f2329" stroke-width="3"/>
+  <text x="1126" y="525" class="lbl">GND</text>
+
+  <!-- ① 供电小板 → 5V / 地 -->
+  <line x1="280" y1="178" x2="305" y2="178" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="305" y1="178" x2="305" y2="450" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="280" y1="212" x2="335" y2="212" stroke="#1f2329" stroke-width="3"/>
+  <line x1="335" y1="212" x2="335" y2="520" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- ② TTL 3V3 → 3.3V 轨；TTL GND → 地轨 -->
+  <line x1="330" y1="178" x2="380" y2="178" stroke="#00b42a" stroke-width="3"/>
+  <line x1="380" y1="178" x2="380" y2="485" stroke="#00b42a" stroke-width="3"/>
+  <line x1="330" y1="210" x2="405" y2="210" stroke="#1f2329" stroke-width="3"/>
+  <line x1="405" y1="210" x2="405" y2="520" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 模组 VCC / GND 入轨 -->
+  <line x1="620" y1="176" x2="430" y2="176" stroke="#00b42a" stroke-width="3"/>
+  <line x1="430" y1="176" x2="430" y2="485" stroke="#00b42a" stroke-width="3"/>
+  <line x1="620" y1="208" x2="360" y2="208" stroke="#1f2329" stroke-width="3"/>
+  <line x1="360" y1="208" x2="360" y2="520" stroke="#1f2329" stroke-width="3"/>
+
+  <!-- 舵机 → 5V / 地 / 模组 IO2 -->
+  <line x1="1120" y1="450" x2="1090" y2="450" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1090" y1="450" x2="1090" y2="178" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1090" y1="178" x2="930" y2="178" stroke="#f53f3d" stroke-width="3"/>
+  <line x1="1040" y1="520" x2="1040" y2="210" stroke="#1f2329" stroke-width="3"/>
+  <line x1="1040" y1="210" x2="930" y2="210" stroke="#1f2329" stroke-width="3"/>
+  <line x1="870" y1="240" x2="930" y2="240" stroke="#ff7d00" stroke-width="3"/>
+
+  <!-- TTL 串口交叉线（紫虚线） -->
+  <line x1="570" y1="242" x2="600" y2="242" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="600" y1="242" x2="600" y2="272" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="600" y1="272" x2="620" y2="272" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="570" y1="274" x2="610" y2="274" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="610" y1="274" x2="610" y2="304" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+  <line x1="610" y1="304" x2="620" y2="304" stroke="#722ed1" stroke-width="2" stroke-dasharray="7 5"/>
+
+  <!-- 注意事项 -->
+  <rect x="40" y="580" width="1080" height="190" rx="12" fill="#ffffff" stroke="#e5e6eb"/>
+  <text x="64" y="616" class="note">1. 5V 供电小板：5V 接舵机红线，GND 接公共地。</text>
+  <text x="64" y="650" class="note">2. TTL 小板：3V3 接模组 VCC，GND 接公共地，TXD→模组 RXD、RXD→模组 TXD（交叉）。</text>
+  <text x="64" y="684" class="note">3. 舵机：橙/黄线接模组 IO2，棕/黑线接公共地；供电小板、TTL、模组、舵机的 GND 全部拧在一起。</text>
+  <text x="64" y="718" class="note">4. 烧录时 IO0 接 GND 再上电；烧完断开 IO0→GND，重新上电。RST、EN 悬空即可。</text>
+  <text x="64" y="752" class="warn">模组 VCC 只能接 TTL 的 3V3，严禁接 5V；5V 进模组会直接烧芯片。</text>
+</svg>
